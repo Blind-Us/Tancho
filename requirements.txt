@@ -1,0 +1,33 @@
+# Tancho V4 最小依賴（2026-12-11，從實際使用的 conda 環境 env_isaaclab 鎖定，Python 3.11）
+#
+# 分兩層：
+#   A. 只做部署驗證 / MuJoCo sim2sim（不需要 GPU、不需要 Isaac Sim）：
+#        pip install # torch 不寫在這裡：PyPI 預設的 torch 2.7.0 是 cu126，RTX 50 系列不能用；
+# 由安裝腳本最後裝 torch 2.7.0+cu128。
+numpy==1.26.0
+mujoco==3.13.0
+onnx==1.22.0
+imageio==2.37.0
+matplotlib==3.10.3
+trimesh==4.5.1
+scipy==1.15.3
+#   B. 完整訓練 / play / Isaac 評估：由 Tancho_v4_simready/scripts/setup_tancho_v4_isaac_lab_env.sh
+#      一併安裝（Isaac Sim、Isaac Lab、本檔、最後 torch 2.7.0+cu128），之後
+#        pip install -e Tancho_v4_simready/source/tancho_v4_lab
+#
+# Isaac Sim / Isaac Lab 不是一般 pip 套件，請照官方安裝：
+#   isaacsim==5.1.0.0
+#   Isaac Lab 原始碼 commit b4c3210247（isaaclab 0.54.4、isaaclab_rl 0.5.2、isaaclab_tasks 0.11.16）
+#   ./isaaclab.sh --install 會換掉 torch，所以安裝腳本最後再裝一次 torch 2.7.0+cu128
+
+-r requirements-sim2sim.txt
+
+rsl-rl-lib==5.0.1
+tensordict==0.13.0
+gymnasium==1.2.1
+hydra-core==1.3.4
+omegaconf==2.3.1
+PyYAML==6.0.2
+tensorboard==2.21.0
+prettytable==3.3.0
+packaging==23.0

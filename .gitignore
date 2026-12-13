@@ -46,3 +46,21 @@ env/
 *.tmp
 *.bak
 *~
+
+# Training checkpoints (only releases/tancho_v4 policy files are tracked, added explicitly)
+model_*.pt
+checkpoints/
+*.ckpt
+
+# CAD source files are published as GitHub Release assets, not in git
+*.f3z
+*.f3d
+*.stp
+*.step
+*.3mf
+
+# Project records (thesis, poster, evidence): kept locally, not published
+專題成果彙整/
+
+# Machine-specific agent rules
+CLAUDE.local.md

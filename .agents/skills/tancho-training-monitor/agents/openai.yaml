@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tancho Training Monitor"
+  short_description: "Validate, train and monitor Tancho V4 (TanchoV4-Train-v0) runs"
+  default_prompt: "Use $tancho-training-monitor to check, train and monitor Tancho V4 from Tancho_v4_simready/, report every 100 iterations, and evaluate the result."

@@ -1,20 +1,19 @@
-# Tancho V3 — MuJoCo standalone 使用方式
+# Tancho V3 模型 — MuJoCo 開啟方式
+
+模擬用的 V3 模型，V4 policy 也是在這份模型上訓練的。
 
 本資料夾已是可攜式 standalone 模型：
 
 - `Tancho_v3.urdf`：原始 URDF 模型
-- `Tancho_v3.xml`：MuJoCo MJCF 模型，建議拖入 Viewer
+- `Tancho_v3.xml`：MuJoCo 場景（機器人 + 地面），建議拖入 Viewer
+- `Tancho_v3_model.xml`：只有機器人
 - `meshes/`：URDF 引用的全部 STL
 
 URDF 內使用 `meshes/檔名.stl` 相對路徑，不依賴 ROS `package://`。
 
 ## 使用 GUI 開啟
 
-1. 雙擊桌面的 **MuJoCo Viewer**。
-2. 在 MuJoCo 視窗選擇載入模型。
-3. 選取本資料夾中的 `Tancho_v3.xml`。
-
-也可以把 `Tancho_v3.xml` 直接拖曳到 MuJoCo Viewer 視窗。XML 會自動從同資料夾的 `meshes/` 載入 STL。
+開啟 MuJoCo Viewer（`python -m mujoco.viewer`），把 `Tancho_v3.xml` 拖曳進視窗。XML 會自動從同資料夾的 `meshes/` 載入 STL。
 
 ## 搬移或分享
 
@@ -23,10 +22,10 @@ URDF 內使用 `meshes/檔名.stl` 相對路徑，不依賴 ROS `package://`。
 ## 指令開啟指定模型
 
 ```bash
-conda activate env_isaaclab
-python -m mujoco.viewer --mjcf /media/azul/861896C11896B023/Tancho/Tancho_v3/Tancho_v3.xml
+pip install -r requirements-sim2sim.txt   # 或 conda activate env_isaaclab
+python -m mujoco.viewer --mjcf Tancho_v3/Tancho_v3.xml   # 在 repo 根目錄執行
 ```
 
-## 已驗證內容
+## 跑 policy
 
-MuJoCo 3.13.0 可直接載入此 URDF；目前解析結果為 6 joints、7 dynamic bodies、11 geoms。
+要在 MuJoCo 裡跑 V4 policy，見 `Tancho_v4_simready/releases/tancho_v4/DEPLOY.md` 的「自我檢查」。

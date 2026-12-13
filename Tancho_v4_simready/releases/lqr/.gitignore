@@ -1,0 +1,5 @@
+runs/
+results/
+report/
+__pycache__/
+*.zip

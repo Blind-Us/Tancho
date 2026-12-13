@@ -1,0 +1,13 @@
+# Tancho V4：部署檢查與 MuJoCo sim2sim 所需的最小套件（CPU 即可）
+#   - releases/tancho_v4/evaluate_stand_mujoco.py、eval/press_sweep.py
+#   - reference_io.json 驗證（policy.pt / policy.onnx）
+#   - releases/lqr/（LQR 與 V4 比較，需要 scipy）
+# torch 用 CPU 版即可：pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.7.0
+numpy==1.26.0
+mujoco==3.13.0
+onnx==1.22.0
+imageio==2.37.0
+matplotlib==3.10.3
+trimesh==4.5.1
+scipy==1.15.3
